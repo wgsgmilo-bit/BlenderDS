@@ -51,12 +51,16 @@ jobs:
     runs-on: ubuntu-latest
     needs: three-ds
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           name: BlenderDS-3ds-files
           path: files
 
-      - uses: actions/checkout@v4
+      # The artifact keeps the folders it was made from, so lift the files out.
+      - name: Put the files in one place
+        run: find files -mindepth 2 -type f -exec cp {} files/ \;
 
       - name: Get the tools
         run: |
