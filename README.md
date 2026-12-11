@@ -4,8 +4,6 @@ A small Blender for your Nintendo 3DS. It runs on the 3DS itself: no phone, no
 second app, no computer. Make simple 3D scenes with cubes, spheres, cones and
 planes, then save them to the SD card.
 
-![BlenderDS](docs/qr-cia.png)
-
 ![The 3D view](docs/preview.png)
 
 ## What it does
@@ -29,7 +27,10 @@ The CIA gets a Home Menu icon, a banner and a start sound.
 
 1. Start **FBI**.
 2. Go to **Remote Install**, then **Scan QR Code**.
-3. Scan the QR code in `docs/qr-cia.png` (also at the top of this page).
+3. Scan this QR code:
+
+![CIA QR code](docs/qr-cia.png)
+
 4. Say yes. FBI downloads `BlenderDS.cia` and installs it.
 5. Close FBI and start **BlenderDS** from the Home Menu.
 
@@ -45,7 +46,10 @@ Use this one with the Homebrew Launcher, for example when the CIA does not
 install.
 
 1. Start **FBI**, then **Remote Install**, then **Scan QR Code**.
-2. Scan the QR code in `docs/qr-3dsx.png`.
+2. Scan this QR code:
+
+![3DSX QR code](docs/qr-3dsx.png)
+
 3. Start **BlenderDS** from the Homebrew Launcher.
 
 The QR code points at:
@@ -93,7 +97,7 @@ make
 This writes `3ds/BlenderDS.3dsx`.
 
 For the `.cia` you also need [makerom](https://github.com/3DSGuy/Project_CTR/releases)
-and [bannertool](https://github.com/Epicpkmn11/bannertool/releases):
+and [bannertool](https://github.com/diasurgical/bannertool/releases):
 
 ```sh
 cd 3ds
@@ -105,7 +109,7 @@ This writes `3ds/BlenderDS.cia`, with the icon `3ds/icon.png`, the banner
 
 ## Notes
 
-- The banner start sound is an original chime made for this project. It is not a
+- The start chime is an original sound made for this project. It is not a
   Nintendo sound.
 - The Blender name and logo belong to the Blender Foundation. This is a fan
   project, not affiliated with the Blender Foundation.
