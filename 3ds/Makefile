@@ -22,7 +22,7 @@ INCLUDES	:=	source
 APP_TITLE	:=	BlenderDS
 APP_DESCRIPTION	:=	A small Blender for your 3DS
 APP_AUTHOR	:=	BlenderDS
-APP_VERSION	:=	1.0.0
+APP_VERSION	:=	1.1.0
 APP_ICON	:=	$(TOPDIR)/icon.png
 
 # makerom and bannertool build the installable .cia. Neither is part of
