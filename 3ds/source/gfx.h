@@ -19,6 +19,11 @@ void gx_text(u8 *fb, int w, int h, int x, int y, const char *text, int scale, u3
 // Width in pixels that gx_text needs.
 int gx_text_w(const char *text, int scale);
 
+// Copies a w x h image (0xRRGGBB, first row first) to a screen framebuffer
+// from gfxGetFramebuffer. The 3DS stores its screens rotated: the
+// framebuffer is 240 pixels wide and 400 or 320 pixels tall.
+void gx_blit(u8 *screen, const u8 *src, int w, int h);
+
 #ifdef __cplusplus
 }
 #endif

@@ -70,6 +70,26 @@ static const unsigned char *glyph_for(char c)
     }
 }
 
+// The screens are portrait panels turned 90 degrees: each framebuffer row is
+// one vertical line of the picture, 240 pixels tall.
+#define SCREEN_STRIDE 240
+
+void gx_blit(u8 *screen, const u8 *src, int w, int h)
+{
+    if (!screen || !src)
+        return;
+
+    for (int y = 0; y < h; y++) {
+        const u8 *srow = src + (size_t)y * w * 3;
+        for (int x = 0; x < w; x++) {
+            u8 *dst = screen + ((size_t)x * SCREEN_STRIDE + (SCREEN_STRIDE - 1 - y)) * 3;
+            dst[0] = srow[x * 3 + 0];
+            dst[1] = srow[x * 3 + 1];
+            dst[2] = srow[x * 3 + 2];
+        }
+    }
+}
+
 static void put_pixel(u8 *fb, int w, int h, int x, int y, u32 rgb)
 {
     if (x < 0 || x >= w || y < 0 || y >= h)
