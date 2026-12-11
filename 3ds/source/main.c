@@ -18,6 +18,7 @@ typedef struct {
 } Button;
 
 static Scene s_scene;
+static u8 s_ui[UI_W * UI_H * 3];
 static float s_yaw = 0.75f, s_pitch = 0.36f, s_dist = 7.2f;
 static char s_msg[40];
 static u64 s_msgTime;
@@ -99,9 +100,12 @@ static void ui_touch(int px, int py)
 
 static void ui_draw(void)
 {
-    u8 *fb = gfxGetFramebuffer(GFX_BOTTOM, GFX_LEFT, NULL, NULL);
-    if (!fb)
+    u8 *screen = gfxGetFramebuffer(GFX_BOTTOM, GFX_LEFT, NULL, NULL);
+    if (!screen)
         return;
+
+    // Draw flat into our own picture, then copy it to the rotated screen.
+    u8 *fb = s_ui;
 
     gx_fill(fb, UI_W, UI_H, 0, 0, UI_W, UI_H, 0x14171C);
     gx_fill(fb, UI_W, UI_H, 0, 0, UI_W, 32, 0x1E232A);
@@ -113,7 +117,7 @@ static void ui_draw(void)
     gx_fill(fb, UI_W, UI_H, 16, 14, 20, 18, 0xF28620);
 
     gx_text(fb, UI_W, UI_H, 34, 9, "BLENDER DS", 2, 0xF2F4F8);
-    gx_text(fb, UI_W, UI_H, 286, 12, "1.0", 1, 0x7D8794);
+    gx_text(fb, UI_W, UI_H, 286, 12, "1.1", 1, 0x7D8794);
 
     char line[48];
     snprintf(line, sizeof(line), "OBJECTS %d", s_scene.count);
@@ -134,7 +138,7 @@ static void ui_draw(void)
         snprintf(line, sizeof(line), "POS %.1f %.1f %.1f  SCALE %.1f", o->pos.x, o->pos.y, o->pos.z, o->scale.x);
         gx_text(fb, UI_W, UI_H, 8, 96, line, 1, 0x8A93A0);
 
-        snprintf(line, sizeof(line), "ROT %.0f  %s", o->rot.y * 57.3f, s_scene.wire ? "WIRE" : "SOLID");
+        snprintf(line, sizeof(line), "ROT Y %.0f  %s", o->rot.y * 57.3f, s_scene.wire ? "WIRE" : "SOLID");
         gx_text(fb, UI_W, UI_H, 8, 108, line, 1, 0x8A93A0);
     } else {
         gx_text(fb, UI_W, UI_H, 8, 84, "EMPTY SCENE  TAP ADD", 1, 0xF28620);
@@ -156,6 +160,8 @@ static void ui_draw(void)
         gx_text(fb, UI_W, UI_H, 8, 230, s_msg, 1, 0xF28620);
     else
         gx_text(fb, UI_W, UI_H, 8, 230, "PAD ORBIT  DPAD MOVE  L/R ZOOM", 1, 0x6E7885);
+
+    gx_blit(screen, s_ui, UI_W, UI_H);
 }
 
 int main(int argc, char **argv)

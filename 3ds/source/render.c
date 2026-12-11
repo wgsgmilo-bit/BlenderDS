@@ -8,6 +8,7 @@
 
 static Mesh s_mesh[SHAPE_COUNT];
 static float s_zbuf[VIEW_W * VIEW_H];
+static u8 s_canvas[VIEW_W * VIEW_H * 3];
 static u8 *s_fb;
 
 static const u32 PALETTE[8] = {
@@ -202,10 +203,12 @@ void render_init(void)
 
 void render_top(const Scene *sc, float yaw, float pitch, float dist)
 {
-    s_fb = gfxGetFramebuffer(GFX_TOP, GFX_LEFT, NULL, NULL);
-    if (!s_fb)
+    u8 *screen = gfxGetFramebuffer(GFX_TOP, GFX_LEFT, NULL, NULL);
+    if (!screen)
         return;
 
+    // Draw flat into our own picture, then copy it to the rotated screen.
+    s_fb = s_canvas;
     gx_gradient(s_fb, VIEW_W, VIEW_H, 0x22303F, 0x0A0E13);
     for (int i = 0; i < VIEW_W * VIEW_H; i++)
         s_zbuf[i] = 0.0f;
@@ -236,6 +239,8 @@ void render_top(const Scene *sc, float yaw, float pitch, float dist)
         M4 mvp = m_mul(vp, model);
         draw_mesh(&s_mesh[o->shape], &model, &mvp, sc->wire, o->color);
     }
+
+    gx_blit(screen, s_canvas, VIEW_W, VIEW_H);
 }
 
 void render_boot(void)
